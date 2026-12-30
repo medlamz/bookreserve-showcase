@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'"
+  >
+
+  <meta
+    name="description"
+    content="Connexion à BookReserve, la bibliothèque universitaire en ligne."
+  >
+
+  <title>Connexion | BookReserve</title>
+
+  <link rel="stylesheet" href="css/styles.css?v=20261124-1">
+
+  <script src="js/sample-data.js?v=20261124-1" defer></script>
+  <script src="js/app.js?v=20261124-1" defer></script>
+</head>
+
+<body class="auth-page" data-page="login">
+  <main class="auth-layout">
+    <section class="auth-visual" aria-labelledby="welcome-title">
+      <a class="brand brand-light" href="index.html">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BookReserve</span>
+      </a>
+
+      <div class="auth-introduction">
+        <p class="eyebrow">Bibliothèque universitaire</p>
+
+        <h1 id="welcome-title">
+          Vos lectures,<br>
+          simplement réservées.
+        </h1>
+
+        <p>
+          Consultez les disponibilités, réservez ou empruntez
+          un ouvrage et suivez chaque échéance en temps réel.
+        </p>
+
+        <div class="duration-grid">
+          <div>
+            <strong>5 min</strong>
+            <span>pour retirer une réservation</span>
+          </div>
+
+          <div>
+            <strong>7 min</strong>
+            <span>pour retourner un emprunt</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="prototype-note">
+        Rappel automatique lorsqu’il reste 2 minutes
+      </p>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="login-title">
+      <div class="auth-card">
+        <header class="auth-heading">
+          <p class="eyebrow">Ravi de vous revoir</p>
+          <h2 id="login-title">Connexion</h2>
+          <p>Accédez au catalogue et à vos livres.</p>
+        </header>
+
+        <button id="demo-entry" class="button button-primary button-full" type="button">Explorer sans compte</button>
+        <p class="prototype-note">Démo locale · Utilisez uniquement des données fictives. Aucun email réel.</p>
+        <form id="login-form" class="form-stack" novalidate>
+          <div class="field">
+            <label for="login-email">Adresse email</label>
+
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="prenom.nom@universite.fr"
+              required
+            >
+
+            <small class="field-error" data-error-for="email"></small>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="login-password">Mot de passe</label>
+              <span>8 caractères minimum</span>
+            </div>
+
+            <div class="password-field">
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Votre mot de passe"
+                minlength="8"
+                required
+              >
+
+              <button
+                class="password-toggle"
+                type="button"
+                data-toggle-password="login-password"
+              >
+                Afficher
+              </button>
+            </div>
+
+            <small class="field-error" data-error-for="password"></small>
+          </div>
+
+          <a class="auth-helper-link" href="mot-de-passe-oublie.html">
+            Mot de passe oublié ?
+          </a>
+
+          <button class="button button-primary button-full" type="submit">
+            Se connecter
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Pas encore de compte ?
+          <a href="inscription.html">Créer un compte</a>
+        </p>
+        <p class="auth-switch"><a href="https://www.linkedin.com/in/mohammed-lamzaouaq-346617424/" rel="noreferrer">Demander le code source sur LinkedIn ↗</a></p>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>

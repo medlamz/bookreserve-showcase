@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'"
+  >
+
+  <meta
+    name="description"
+    content="Réservations et emprunts BookReserve."
+  >
+
+  <title>Mes livres | BookReserve</title>
+
+  <link rel="stylesheet" href="css/styles.css?v=20261125-1">
+
+  <script src="js/sample-data.js?v=20261125-1" defer></script>
+  <script src="js/app.js?v=20261125-1" defer></script>
+</head>
+
+<body class="application-page" data-page="my-books">
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="catalogue.html">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BookReserve</span>
+      </a>
+
+      <nav class="main-navigation" aria-label="Navigation principale">
+        <a class="navigation-link" href="catalogue.html">
+          Catalogue
+        </a>
+
+        <a
+          class="navigation-link active"
+          href="mes-livres.html"
+          aria-current="page"
+        >
+          Mes livres
+          <span id="navigation-count" class="navigation-count">0</span>
+        </a>
+      </nav>
+
+      <div
+        id="header-deadlines"
+        class="header-deadlines is-empty"
+        aria-label="Échéances actives"
+      >
+        <span class="header-deadlines-empty">Aucune échéance</span>
+      </div>
+
+      <div class="notification-center">
+        <button
+          id="notification-toggle"
+          class="notification-button"
+          type="button"
+          aria-label="Ouvrir les notifications"
+          aria-expanded="false"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+          </svg>
+          <span id="notification-count" class="notification-count" hidden>0</span>
+        </button>
+
+        <section id="notification-panel" class="notification-panel" hidden>
+          <header>
+            <div>
+              <span>Centre de suivi</span>
+              <strong>Notifications</strong>
+            </div>
+            <button type="button" data-mark-notifications-read>
+              Tout marquer comme lu
+            </button>
+          </header>
+          <div id="notification-list" class="notification-list"></div>
+        </section>
+      </div>
+
+      <div class="user-menu">
+        <span id="user-avatar" class="user-avatar" aria-hidden="true">
+          BR
+        </span>
+
+        <div class="user-information">
+          <strong id="user-name">Lecteur</strong>
+          <span>Compte étudiant</span>
+        </div>
+
+        <button class="button button-quiet" type="button" data-logout>
+          Déconnexion
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="application-main my-books-main">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">Suivi personnel</p>
+        <h1>Mes livres</h1>
+        <p>Suivez vos réservations et vos emprunts en cours.</p>
+      </div>
+
+      <a class="button button-secondary" href="catalogue.html">
+        Parcourir le catalogue
+      </a>
+    </section>
+
+    <section class="library-section" aria-labelledby="reservations-title">
+      <header class="library-section-heading">
+        <div>
+          <h2 id="reservations-title">Réservations</h2>
+          <p>À retirer avant l’expiration du délai de 5 minutes.</p>
+        </div>
+
+        <span id="reservation-count" class="section-count">0</span>
+      </header>
+
+      <div
+        id="reservation-list"
+        class="transaction-list"
+        aria-live="polite"
+      ></div>
+
+      <div id="reservation-empty" class="empty-panel" hidden>
+        <span class="empty-symbol" aria-hidden="true">◇</span>
+        <h3>Aucune réservation active</h3>
+        <p>Les livres que vous réservez apparaîtront ici.</p>
+
+        <a href="catalogue.html">
+          Découvrir les livres disponibles
+        </a>
+      </div>
+    </section>
+
+    <section class="library-section" aria-labelledby="loans-title">
+      <header class="library-section-heading">
+        <div>
+          <h2 id="loans-title">Emprunts en cours</h2>
+          <p>La durée d’un emprunt est fixée à 7 minutes.</p>
+        </div>
+
+        <span id="loan-count" class="section-count">0</span>
+      </header>
+
+      <div
+        id="loan-list"
+        class="transaction-list"
+        aria-live="polite"
+      ></div>
+
+      <div id="loan-empty" class="empty-panel" hidden>
+        <span class="empty-symbol" aria-hidden="true">□</span>
+        <h3>Aucun emprunt en cours</h3>
+        <p>Empruntez directement un ouvrage depuis le catalogue.</p>
+
+        <a href="catalogue.html">
+          Parcourir le catalogue
+        </a>
+      </div>
+    </section>
+
+    <section
+      class="library-section"
+      aria-labelledby="reservation-history-title"
+    >
+      <header class="library-section-heading">
+        <div>
+          <h2 id="reservation-history-title">
+            Historique des réservations
+          </h2>
+          <p>
+            Réservations annulées, expirées ou converties pour ce compte.
+          </p>
+        </div>
+
+        <span id="reservation-history-count" class="section-count">0</span>
+      </header>
+
+      <div
+        id="reservation-history-list"
+        class="reservation-history-list"
+        aria-live="polite"
+      ></div>
+
+      <div id="reservation-history-empty" class="empty-panel" hidden>
+        <span class="empty-symbol" aria-hidden="true">↺</span>
+        <h3>Aucun historique de réservation</h3>
+        <p>
+          Les réservations terminées de ce compte apparaîtront ici.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://www.linkedin.com/in/mohammed-lamzaouaq-346617424/" rel="noreferrer">Demander le code source sur LinkedIn ↗</a>
+    <span data-environment-label>Version locale · Interface utilisateur</span>
+  </footer>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>

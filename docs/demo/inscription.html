@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'"
+  >
+
+  <meta
+    name="description"
+    content="Créer un compte étudiant BookReserve."
+  >
+
+  <title>Inscription | BookReserve</title>
+
+  <link rel="stylesheet" href="css/styles.css?v=20261124-1">
+
+  <script src="js/sample-data.js?v=20261124-1" defer></script>
+  <script src="js/app.js?v=20261124-1" defer></script>
+</head>
+
+<body class="auth-page" data-page="register">
+  <main class="auth-layout">
+    <section class="auth-visual" aria-labelledby="welcome-title">
+      <a class="brand brand-light" href="index.html">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BookReserve</span>
+      </a>
+
+      <div class="auth-introduction">
+        <p class="eyebrow">Rejoignez BookReserve</p>
+
+        <h1 id="welcome-title">
+          Votre bibliothèque,<br>
+          toujours accessible.
+        </h1>
+
+        <p>
+          Créez votre espace étudiant pour réserver des ouvrages,
+          gérer vos emprunts et suivre toutes vos échéances.
+        </p>
+
+        <ul class="feature-list">
+          <li>Consulter le stock disponible</li>
+          <li>Réserver un livre pendant 5 minutes</li>
+          <li>Emprunter un livre pendant 7 minutes</li>
+          <li>Recevoir un rappel lorsqu’il reste 2 minutes</li>
+        </ul>
+      </div>
+
+      <p class="prototype-note">
+        Projet académique Cloud Computing
+      </p>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="register-title">
+      <div class="auth-card">
+        <header class="auth-heading">
+          <p class="eyebrow">Nouveau lecteur</p>
+          <h2 id="register-title">Créer un compte</h2>
+          <p>Renseignez vos informations personnelles.</p>
+        </header>
+
+        <p class="prototype-note">Démo locale · Utilisez uniquement des données fictives. Aucun email réel.</p>
+        <form id="register-form" class="form-stack" novalidate>
+          <div class="field">
+            <label for="register-name">Nom complet</label>
+
+            <input
+              id="register-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Nom Prénom"
+              minlength="2"
+              maxlength="80"
+              required
+            >
+
+            <small class="field-error" data-error-for="name"></small>
+          </div>
+
+          <div class="field">
+            <label for="register-email">Adresse email</label>
+
+            <input
+              id="register-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="prenom.nom@universite.fr"
+              required
+            >
+
+            <small class="field-error" data-error-for="email"></small>
+          </div>
+
+          <div class="field">
+            <label for="register-password">Mot de passe</label>
+
+            <div class="password-field">
+              <input
+                id="register-password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="8 caractères minimum"
+                minlength="8"
+                required
+              >
+
+              <button
+                class="password-toggle"
+                type="button"
+                data-toggle-password="register-password"
+              >
+                Afficher
+              </button>
+            </div>
+
+            <small class="field-error" data-error-for="password"></small>
+          </div>
+
+          <div class="field">
+            <label for="register-confirm">
+              Confirmer le mot de passe
+            </label>
+
+            <div class="password-field">
+              <input
+                id="register-confirm"
+                name="confirm"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Répétez le mot de passe"
+                minlength="8"
+                required
+              >
+
+              <button
+                class="password-toggle"
+                type="button"
+                data-toggle-password="register-confirm"
+              >
+                Afficher
+              </button>
+            </div>
+
+            <small class="field-error" data-error-for="confirm"></small>
+          </div>
+
+          <button class="button button-primary button-full" type="submit">
+            Créer mon compte
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Vous avez déjà un compte ?
+          <a href="index.html">Se connecter</a>
+        </p>
+
+        <p class="security-note">
+          Les mots de passe ne seront jamais conservés en clair.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>

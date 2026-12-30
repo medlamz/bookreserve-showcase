@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'"
+  >
+
+  <title>Nouveau mot de passe | BookReserve</title>
+
+  <link rel="stylesheet" href="css/styles.css?v=20261124-1">
+  <script src="js/sample-data.js?v=20261124-1" defer></script>
+  <script src="js/app.js?v=20261124-1" defer></script>
+</head>
+
+<body class="auth-page" data-page="reset-password">
+  <main class="auth-layout">
+    <section class="auth-visual" aria-labelledby="welcome-title">
+      <a class="brand brand-light" href="index.html">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BookReserve</span>
+      </a>
+
+      <div class="auth-introduction">
+        <p class="eyebrow">Sécurité</p>
+        <h1 id="welcome-title">Choisissez un nouveau mot de passe.</h1>
+        <p>
+          Le lien reçu par email est personnel, temporaire et utilisable
+          une seule fois.
+        </p>
+      </div>
+
+      <p class="prototype-note">Démo locale · Aucun email réel</p>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="reset-title">
+      <div class="auth-card">
+        <header class="auth-heading">
+          <p class="eyebrow">Nouveau secret</p>
+          <h2 id="reset-title">Réinitialiser le mot de passe</h2>
+          <p>Utilisez au minimum huit caractères.</p>
+        </header>
+
+        <p id="reset-password-status" class="auth-status" hidden></p>
+
+        <p class="prototype-note">Démo locale · Utilisez uniquement des données fictives. Aucun email réel.</p>
+        <form id="reset-password-form" class="form-stack" novalidate>
+          <div class="field">
+            <label for="reset-password">Nouveau mot de passe</label>
+            <div class="password-field">
+              <input
+                id="reset-password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
+              <button
+                class="password-toggle"
+                type="button"
+                data-toggle-password="reset-password"
+              >
+                Afficher
+              </button>
+            </div>
+            <small class="field-error" data-error-for="password"></small>
+          </div>
+
+          <div class="field">
+            <label for="reset-confirm">Confirmer le mot de passe</label>
+            <div class="password-field">
+              <input
+                id="reset-confirm"
+                name="confirm"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
+              <button
+                class="password-toggle"
+                type="button"
+                data-toggle-password="reset-confirm"
+              >
+                Afficher
+              </button>
+            </div>
+            <small class="field-error" data-error-for="confirm"></small>
+          </div>
+
+          <button class="button button-primary button-full" type="submit">
+            Enregistrer le nouveau mot de passe
+          </button>
+        </form>
+
+        <p id="reset-login-link" class="auth-switch" hidden>
+          <a href="index.html">Se connecter avec le nouveau mot de passe</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>

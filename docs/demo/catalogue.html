@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'"
+  >
+
+  <meta
+    name="description"
+    content="Catalogue informatique de BookReserve."
+  >
+
+  <title>Catalogue | BookReserve</title>
+
+  <link rel="stylesheet" href="css/styles.css?v=20261123-2">
+
+  <script src="js/sample-data.js?v=20261123-2" defer></script>
+  <script src="js/app.js?v=20261123-2" defer></script>
+</head>
+
+<body class="application-page" data-page="catalogue">
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="catalogue.html">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BookReserve</span>
+      </a>
+
+      <nav class="main-navigation" aria-label="Navigation principale">
+        <a
+          class="navigation-link active"
+          href="catalogue.html"
+          aria-current="page"
+        >
+          Catalogue
+        </a>
+
+        <a class="navigation-link" href="mes-livres.html">
+          Mes livres
+          <span id="navigation-count" class="navigation-count">0</span>
+        </a>
+      </nav>
+
+      <div
+        id="header-deadlines"
+        class="header-deadlines is-empty"
+        aria-label="Échéances actives"
+      >
+        <span class="header-deadlines-empty">Aucune échéance</span>
+      </div>
+
+      <div class="notification-center">
+        <button
+          id="notification-toggle"
+          class="notification-button"
+          type="button"
+          aria-label="Ouvrir les notifications"
+          aria-expanded="false"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+          </svg>
+          <span id="notification-count" class="notification-count" hidden>0</span>
+        </button>
+
+        <section id="notification-panel" class="notification-panel" hidden>
+          <header>
+            <div>
+              <span>Centre de suivi</span>
+              <strong>Notifications</strong>
+            </div>
+            <button type="button" data-mark-notifications-read>
+              Tout marquer comme lu
+            </button>
+          </header>
+          <div id="notification-list" class="notification-list"></div>
+        </section>
+      </div>
+
+      <div class="user-menu">
+        <span id="user-avatar" class="user-avatar" aria-hidden="true">
+          BR
+        </span>
+
+        <div class="user-information">
+          <strong id="user-name">Lecteur</strong>
+          <span>Compte étudiant</span>
+        </div>
+
+        <button class="button button-quiet" type="button" data-logout>
+          Déconnexion
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="application-main">
+    <section class="catalogue-heading">
+      <div>
+        <p class="eyebrow">Bibliothèque universitaire</p>
+
+        <h1>Trouvez votre prochaine lecture.</h1>
+
+        <p>
+          Réservez un exemplaire pendant 5 minutes ou
+          empruntez-le directement pendant 7 minutes.
+        </p>
+      </div>
+
+      <span class="service-status">
+        <span aria-hidden="true"></span>
+        <strong data-environment-status>Version locale active</strong>
+      </span>
+    </section>
+
+    <section class="search-section" aria-label="Recherche">
+      <label class="screen-reader-only" for="book-search">
+        Rechercher un livre par titre ou auteur
+      </label>
+
+      <span class="search-symbol" aria-hidden="true"></span>
+
+      <input
+        id="book-search"
+        type="search"
+        placeholder="Rechercher un titre ou un auteur..."
+        autocomplete="off"
+      >
+
+      <span class="search-hint">Recherche instantanée</span>
+    </section>
+
+    <div class="catalogue-layout">
+      <section aria-labelledby="catalogue-title">
+        <div class="results-heading">
+          <div>
+            <h2 id="catalogue-title">Catalogue informatique</h2>
+            <p id="results-count">0 ouvrage</p>
+          </div>
+
+          <span id="available-count">
+            0 exemplaire disponible
+          </span>
+        </div>
+
+        <div id="book-grid" class="book-grid" aria-live="polite"></div>
+
+        <div id="empty-search" class="empty-state" hidden>
+          <span class="empty-symbol" aria-hidden="true">⌕</span>
+          <h3>Aucun ouvrage trouvé</h3>
+          <p>Essayez un autre titre ou le nom d’un auteur.</p>
+        </div>
+      </section>
+
+      <aside class="smart-sidebar" aria-label="Informations utiles">
+        <section class="information-card">
+          <header class="information-card-heading">
+            <span class="information-icon" aria-hidden="true">◷</span>
+            <h2>Toutes les échéances</h2>
+          </header>
+
+          <div id="watch-panel">
+            <p>Vos prochaines échéances apparaîtront ici.</p>
+          </div>
+        </section>
+
+        <section class="information-card">
+          <header class="information-card-heading">
+            <span class="information-icon" aria-hidden="true">✓</span>
+            <h2>Règles automatiques</h2>
+          </header>
+
+          <dl class="rule-list">
+            <div>
+              <dt>Réservation</dt>
+              <dd>5 minutes</dd>
+            </div>
+
+            <div>
+              <dt>Emprunt</dt>
+              <dd>7 minutes</dd>
+            </div>
+
+            <div>
+              <dt>Rappel</dt>
+              <dd>2 min restantes</dd>
+            </div>
+
+            <div>
+              <dt>Stock</dt>
+              <dd>Automatique</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://www.linkedin.com/in/mohammed-lamzaouaq-346617424/" rel="noreferrer">Demander le code source sur LinkedIn ↗</a>
+    <span data-environment-label>Version locale · Interface utilisateur</span>
+  </footer>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>

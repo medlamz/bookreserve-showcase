@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'"
+  >
+
+  <title>Mot de passe oublié | BookReserve</title>
+
+  <link rel="stylesheet" href="css/styles.css?v=20261124-1">
+  <script src="js/sample-data.js?v=20261124-1" defer></script>
+  <script src="js/app.js?v=20261124-1" defer></script>
+</head>
+
+<body class="auth-page" data-page="forgot-password">
+  <main class="auth-layout">
+    <section class="auth-visual" aria-labelledby="welcome-title">
+      <a class="brand brand-light" href="index.html">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BookReserve</span>
+      </a>
+
+      <div class="auth-introduction">
+        <p class="eyebrow">Accès au compte</p>
+        <h1 id="welcome-title">Retrouvez l’accès à vos livres.</h1>
+        <p>
+          BookReserve vous enverra un lien sécurisé pour choisir
+          un nouveau mot de passe.
+        </p>
+      </div>
+
+      <p class="prototype-note">Lien valable pendant 30 minutes</p>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="forgot-title">
+      <div class="auth-card">
+        <header class="auth-heading">
+          <p class="eyebrow">Récupération</p>
+          <h2 id="forgot-title">Mot de passe oublié</h2>
+          <p>Saisissez l’adresse email associée à votre compte.</p>
+        </header>
+
+        <p id="forgot-password-status" class="auth-status" hidden></p>
+
+        <p class="prototype-note">Démo locale · Utilisez uniquement des données fictives. Aucun email réel.</p>
+        <form id="forgot-password-form" class="form-stack" novalidate>
+          <div class="field">
+            <label for="forgot-email">Adresse email</label>
+            <input
+              id="forgot-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="prenom.nom@universite.fr"
+              required
+            >
+            <small class="field-error" data-error-for="email"></small>
+          </div>
+
+          <button class="button button-primary button-full" type="submit">
+            Envoyer le lien
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          <a href="index.html">Retour à la connexion</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>
